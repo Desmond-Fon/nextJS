@@ -10,7 +10,7 @@ function Nav() {
     <div className="py-4 bg-gray-100">
         <div className="flex justify-between items-center text-black w-[70vw] mx-auto">
           <div>
-            <Image src="/next.svg" alt="logo" width={100} height={50} />
+            <Image src="/next.svg" alt="logo" width={100} height={50} quality={100} />
             {/* <img src="/next.svg" alt="" /> */}
           </div>
           <div className="flex gap-6 items-center">
