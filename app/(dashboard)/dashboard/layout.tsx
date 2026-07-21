@@ -3,7 +3,7 @@ import React, { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import Loading from './profile/loading';
+import Loading from "./profile/loading";
 
 function Layout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -11,13 +11,15 @@ function Layout({ children }: { children: React.ReactNode }) {
   console.log(pathname);
   return (
     <Suspense fallback={<Loading />}>
-      <div className="bg-gray-100 flex justify-between items-start h-screen">
-        <div className="w-[15%] bg-white h-screen p-4 flex flex-col justify-between">
+      <div className="bg-gray-100 grid grid-cols-12 h-screen overflow-y-hidden">
+        <div className="col-span-2 bg-white p-4 flex flex-col justify-between">
           <div className="flex flex-col gap-32">
             <Image src="/next.svg" alt="logo" width={100} height={50} />
             <div className="flex flex-col gap-16">
               <div className="flex flex-col gap-4">
-                <h1 className="text-sm text-gray-400 font-semibold">Dashboard</h1>
+                <h1 className="text-sm text-gray-400 font-semibold">
+                  Dashboard
+                </h1>
                 <Link
                   className={
                     pathname === "/dashboard"
@@ -88,7 +90,7 @@ function Layout({ children }: { children: React.ReactNode }) {
             Logout
           </button>
         </div>
-        <div className="w-[85%]">{children}</div>
+        <div className="col-span-10 overflow-y-auto min-h-screen pb-10">{children}</div>
       </div>
     </Suspense>
   );

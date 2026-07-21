@@ -1,12 +1,15 @@
 import TopNav from '../components/TopNav'
+import axios from 'axios'
 
 async function Profile() {
-  const response = await fetch(`https://dummyjson.com/c/d955-c694-4f8c-b54b`, {
-    method: "GET",
-  });
-  const data = await response.json()
+  const response = await axios.get(`https://dummyjson.com/c/d955-c694-4f8c-b54b`, );
+  const data = await response.data
 
-  console.log(data)
+  const productResponse = await axios.get(`https://dummyjson.com/products`);
+
+  const products = productResponse.data
+
+  console.log(products)
 
 
   return (
@@ -14,6 +17,9 @@ async function Profile() {
       <TopNav title='Profile' />
 
       <div className='p-4'>
+        <div>
+          <p>Total products : {products?.products?.length}</p>
+        </div>
         <h1 className='text-2xl font-bold'>Profile</h1>
         <p className='text-sm text-gray-500'>Name: {data.name}</p>
         <p className='text-sm text-gray-500'>Address: {data.address}</p>

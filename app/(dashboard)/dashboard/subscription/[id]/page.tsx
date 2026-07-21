@@ -26,15 +26,14 @@ function Details() {
   console.log(plan)
 
   
-
   if(plan === undefined) {
     return NotFound();
   }
 
-
   const handleBack = () => {
     router.back();
   };
+  
   return (
     <div>
       <TopNav title="Subscription Details" />
